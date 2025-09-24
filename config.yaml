@@ -1,0 +1,90 @@
+# Document Processing Pipeline Configuration
+
+# General settings
+general:
+  temp_dir: "./temp"
+  output_dir: "./output"
+  log_level: "INFO"
+  max_file_size_mb: 100
+  supported_formats: ["pdf", "png", "jpg", "jpeg", "tiff"]
+
+# Docling2 configuration
+docling:
+  output_format: "markdown"
+  preserve_images: true
+  extract_tables: true
+  table_format: "markdown"
+  image_extraction_dpi: 300
+  ocr_enabled: true
+
+# RapidOCR3 configuration
+rapidocr:
+  use_angle_cls: true
+  use_text_classifier: true
+  confidence_threshold: 0.7
+  text_detection_threshold: 0.3
+  text_recognition_threshold: 0.5
+
+# SmolVLM4 configuration
+smolvlm:
+  model_name: "HuggingFaceTB/SmolVLM-Instruct"
+  device: "auto"  # auto, cpu, cuda
+  max_length: 512
+  temperature: 0.3
+  batch_size: 1
+  cache_dir: "./models"
+
+# Visual inspection settings
+visual_inspection:
+  enabled: true
+  auto_open_comparison: false
+  highlight_differences: true
+  export_comparison_html: true
+  thumbnail_size: [300, 400]
+
+# Processing pipeline
+pipeline:
+  stages:
+    - "pdf_extraction"
+    - "ocr_processing" 
+    - "image_analysis"
+    - "markdown_generation"
+    - "visual_inspection"
+  
+  parallel_processing: false
+  chunk_size: 10  # pages per chunk
+  
+  error_handling:
+    continue_on_error: true
+    retry_attempts: 3
+    fallback_to_basic_extraction: true
+
+# Output settings
+output:
+  create_subdirectories: true
+  preserve_directory_structure: true
+  markdown_extensions: [".md", ".markdown"]
+  include_metadata: true
+  generate_summary: true
+  
+  formats:
+    markdown:
+      enabled: true
+      include_images: true
+      image_format: "base64"  # base64, link, embed
+    
+    json:
+      enabled: false
+      structured_data: true
+      
+    html:
+      enabled: false
+      theme: "default"
+
+# Logging configuration
+logging:
+  file_logging: true
+  log_file: "processing.log"
+  console_logging: true
+  detailed_errors: true
+  performance_metrics: true
