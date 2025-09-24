@@ -1,5 +1,11 @@
 # 📄 Document Processing Pipeline
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![GitHub stars](https://img.shields.io/github/stars/SLSkalski/document-processing-pipeline.svg)](https://github.com/SLSkalski/document-processing-pipeline/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/SLSkalski/document-processing-pipeline.svg)](https://github.com/SLSkalski/document-processing-pipeline/issues)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+
 A comprehensive **local** document processing pipeline that converts complex PDFs and images into structured Markdown with advanced OCR, AI-powered image descriptions, and visual inspection tools.
 
 ## 🌟 Key Features
